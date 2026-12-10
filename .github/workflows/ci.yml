@@ -14,6 +14,8 @@ jobs:
       - run: npm install
       - name: Run biomejs
         run: npm run ci
+      - name: Typecheck
+        run: npm run typecheck
       - run: npm run test:coverage
 
       - name: Upload coverage reports to Codecov

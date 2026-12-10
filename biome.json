@@ -7,9 +7,7 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": [
-      "app/**/*.js, app/**/*.ts, app/**/*.tsx, lib/**/*.js, lib/**/*.ts"
-    ]
+    "includes": ["app/**/*.ts", "app/**/*.tsx", "vite.config.mts"]
   },
   "formatter": {
     "enabled": true,

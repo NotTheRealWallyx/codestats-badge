@@ -28,8 +28,8 @@ export function formatNumber(num: number): string {
 // the date by a day depending on the server's timezone/time of day.
 export function formatDateKey(date: Date): string {
   const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
 
@@ -54,26 +54,26 @@ export function activityQuartiles(nonZeroXPValues: number[]): Quartiles {
 
 const THEMES: Record<Theme, Palette> = {
   dark: {
-    background: '#0d1117',
-    border: '#fff',
-    title: '#58a6ff',
-    text: '#c9d1d9',
-    label: '#8b949e',
-    progressBg: '#30363d',
-    progress: '#58a6ff',
-    square: '#4caf50',
-    emptySquare: '#44444444',
+    background: "#0d1117",
+    border: "#fff",
+    title: "#58a6ff",
+    text: "#c9d1d9",
+    label: "#8b949e",
+    progressBg: "#30363d",
+    progress: "#58a6ff",
+    square: "#4caf50",
+    emptySquare: "#44444444",
   },
   light: {
-    background: '#fff',
-    border: '#0d1117',
-    title: '#0969da',
-    text: '#24292f',
-    label: '#57606a',
-    progressBg: '#d0d7de',
-    progress: '#0969da',
-    square: '#8bc34a',
-    emptySquare: '#eeeeeeec',
+    background: "#fff",
+    border: "#0d1117",
+    title: "#0969da",
+    text: "#24292f",
+    label: "#57606a",
+    progressBg: "#d0d7de",
+    progress: "#0969da",
+    square: "#8bc34a",
+    emptySquare: "#eeeeeeec",
   },
 };
 
@@ -85,7 +85,7 @@ export function generateSVG(
 ): string {
   const {
     showProgressBar = true,
-    theme = 'dark',
+    theme = "dark",
     showLangXP = false,
     borderless = false,
   } = style;
@@ -124,7 +124,7 @@ export function generateSVG(
         : `Level ${lang.level}`;
       return `<text x="${x}" y="${y}" font-size="14" fill="${palette.text}" class="lang-line">${lang.name}: ${value}</text>`;
     })
-    .join('');
+    .join("");
 
   return `
     <svg width="400" height="${svgHeight}" xmlns="http://www.w3.org/2000/svg">
@@ -132,7 +132,7 @@ export function generateSVG(
         text { font-family: Arial, sans-serif; }
         .title { font-weight: bold; }
       </style>
-      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? 'none' : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="5"/>
+      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? "none" : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="5"/>
       <text x="50%" y="25" font-size="16" fill="${palette.title}" text-anchor="middle" class="title">Code::Stats</text>
       <text x="50%" y="45" font-size="14" fill="${palette.text}" text-anchor="middle">${username} (Level ${level} – ${formatNumber(progressToNext)} XP to next)</text>
       <text x="10" y="65" font-size="14" fill="${palette.label}">Total XP: ${formatNumber(totalXP)}</text>
@@ -140,7 +140,7 @@ export function generateSVG(
         showProgressBar
           ? `<rect x="10" y="75" width="380" height="10" fill="${palette.progressBg}" rx="5"/>
              <rect x="10" y="75" width="${Math.round(3.8 * progressPercentage)}" height="10" fill="${palette.progress}" rx="5"/>`
-          : ''
+          : ""
       }
       ${langLines}
     </svg>`;
@@ -149,20 +149,20 @@ export function generateSVG(
 export function generateCompactSVG(
   username: string,
   totalXP: number,
-  style: Pick<SvgStyle, 'theme' | 'borderless'> = {},
+  style: Pick<SvgStyle, "theme" | "borderless"> = {},
 ): string {
-  const { theme = 'dark', borderless = false } = style;
+  const { theme = "dark", borderless = false } = style;
   const palette = THEMES[theme];
 
   const badgeHeight = 20;
-  const usernameText = username || '';
+  const usernameText = username || "";
   const xpText = `Total XP: ${formatNumber(totalXP)}`;
   const text = `${usernameText} • ${xpText}`;
   const width = Math.max(80, text.length * 7 + 16);
 
   return `
     <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${badgeHeight}">
-      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? 'none' : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="3"/>
+      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? "none" : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="3"/>
       <text x="8" y="14" fill="${palette.text}" font-family="Verdana, Geneva, sans-serif" font-size="12">
         ${usernameText} • ${xpText}
       </text>
@@ -172,7 +172,7 @@ export function generateCompactSVG(
 
 export function generateActivitySVG(
   dailyExperience: DailyExperience[],
-  theme: Theme = 'light',
+  theme: Theme = "light",
   today: Date = new Date(),
   borderless = false,
 ): string {
@@ -239,9 +239,9 @@ export function generateActivitySVG(
         text { font-family: Arial, sans-serif; }
         .title { font-weight: bold; }
       </style>
-      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? 'none' : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="5"/>
+      <rect width="100%" height="100%" fill="${palette.background}" stroke="${borderless ? "none" : palette.border}" stroke-width="${borderless ? 0 : 1}" rx="5"/>
       <text x="50%" y="20" font-size="16" fill="${palette.title}" text-anchor="middle" class="title">Activity</text>
-      ${squares.join('\n')}
+      ${squares.join("\n")}
     </svg>
   `;
 }

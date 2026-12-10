@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import CodeChip from '../CodeChip';
+import Image from "next/image";
+import CodeChip from "../CodeChip";
 
 interface BadgePreviewProps {
   src: string;

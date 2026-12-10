@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { GITHUB_REPO_URL } from '../../constants';
+import Image from "next/image";
+import { GITHUB_REPO_URL } from "../../constants";
 
 export default function Hero() {
   return (
@@ -19,7 +19,7 @@ export default function Hero() {
         </h1>
 
         <p className="mx-auto mb-10 max-w-[34rem] text-lg leading-[1.7] text-zinc-500">
-          Generate beautiful SVG badges for your{' '}
+          Generate beautiful SVG badges for your{" "}
           <a
             href="https://codestats.net"
             target="_blank"
@@ -27,7 +27,7 @@ export default function Hero() {
             className="text-blue-400"
           >
             Code::Stats
-          </a>{' '}
+          </a>{" "}
           profile. Perfect for GitHub READMEs and portfolios.
         </p>
 

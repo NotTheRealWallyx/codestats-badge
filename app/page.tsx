@@ -1,93 +1,93 @@
-import Image from 'next/image';
-import BadgePreview from './components/BadgePreview';
-import CodeChip from './components/CodeChip';
-import FeatureCard from './components/FeatureCard';
-import Footer from './components/Footer';
-import Hero from './components/Hero';
-import Navbar from './components/Navbar';
-import SectionHeader from './components/SectionHeader';
-import SnippetBlock from './components/SnippetBlock';
+import Image from "next/image";
+import BadgePreview from "./components/BadgePreview";
+import CodeChip from "./components/CodeChip";
+import FeatureCard from "./components/FeatureCard";
+import Footer from "./components/Footer";
+import Hero from "./components/Hero";
+import Navbar from "./components/Navbar";
+import SectionHeader from "./components/SectionHeader";
+import SnippetBlock from "./components/SnippetBlock";
 
 const xpBadges = [
   {
-    src: '/badges/default-badge.svg',
-    alt: 'Default dark badge',
-    label: 'Default (Dark)',
-    param: '?user=Wallyx',
-    desc: 'Display your profile with the default dark theme.',
+    src: "/badges/default-badge.svg",
+    alt: "Default dark badge",
+    label: "Default (Dark)",
+    param: "?user=Wallyx",
+    desc: "Display your profile with the default dark theme.",
   },
   {
-    src: '/badges/light-badge.svg',
-    alt: 'Light theme badge',
-    label: 'Light Theme',
-    param: '?theme=light',
-    desc: 'Switch to a light background for light-mode READMEs.',
+    src: "/badges/light-badge.svg",
+    alt: "Light theme badge",
+    label: "Light Theme",
+    param: "?theme=light",
+    desc: "Switch to a light background for light-mode READMEs.",
   },
   {
-    src: '/badges/no-progress-bar-badge.svg',
-    alt: 'No progress bar badge',
-    label: 'Hide Progress Bar',
-    param: '?showProgressBar=false',
-    desc: 'Remove the XP progress bars for a cleaner look.',
+    src: "/badges/no-progress-bar-badge.svg",
+    alt: "No progress bar badge",
+    label: "Hide Progress Bar",
+    param: "?showProgressBar=false",
+    desc: "Remove the XP progress bars for a cleaner look.",
   },
   {
-    src: '/badges/xp-badge.svg',
-    alt: 'Language XP badge',
-    label: 'Show XP Values',
-    param: '?showLangXP=true',
-    desc: 'Display raw XP numbers instead of level per language.',
+    src: "/badges/xp-badge.svg",
+    alt: "Language XP badge",
+    label: "Show XP Values",
+    param: "?showLangXP=true",
+    desc: "Display raw XP numbers instead of level per language.",
   },
   {
-    src: '/badges/limit-badge.svg',
-    alt: 'Limit languages badge',
-    label: 'Limit Languages',
-    param: '?limit=3',
-    desc: 'Control how many top languages to show (default 6, max 20).',
+    src: "/badges/limit-badge.svg",
+    alt: "Limit languages badge",
+    label: "Limit Languages",
+    param: "?limit=3",
+    desc: "Control how many top languages to show (default 6, max 20).",
   },
   {
-    src: '/badges/compact-badge.svg',
-    alt: 'Compact badge',
-    label: 'Compact Mode',
-    param: '?compact=true',
-    desc: 'Minimal single-line badge showing only total XP.',
+    src: "/badges/compact-badge.svg",
+    alt: "Compact badge",
+    label: "Compact Mode",
+    param: "?compact=true",
+    desc: "Minimal single-line badge showing only total XP.",
   },
   {
-    src: '/badges/borderless-badge.svg',
-    alt: 'Borderless badge',
-    label: 'Borderless Mode',
-    param: '?borderless=true',
-    desc: 'Remove the badge outline for a cleaner, borderless look.',
+    src: "/badges/borderless-badge.svg",
+    alt: "Borderless badge",
+    label: "Borderless Mode",
+    param: "?borderless=true",
+    desc: "Remove the badge outline for a cleaner, borderless look.",
   },
 ];
 
 const features = [
   {
-    icon: '⚡',
-    title: 'Always Live',
-    desc: 'SVG is generated on every request, pulling the latest data directly from Code::Stats.',
+    icon: "⚡",
+    title: "Always Live",
+    desc: "SVG is generated on every request, pulling the latest data directly from Code::Stats.",
   },
   {
-    icon: '🎨',
-    title: 'Fully Customizable',
-    desc: 'Themes, language limits, progress bars, compact mode — all controlled via query params.',
+    icon: "🎨",
+    title: "Fully Customizable",
+    desc: "Themes, language limits, progress bars, compact mode — all controlled via query params.",
   },
   {
-    icon: '🔗',
-    title: 'One-Line Embed',
-    desc: 'A single Markdown image tag is all it takes to add a live badge to any README.',
+    icon: "🔗",
+    title: "One-Line Embed",
+    desc: "A single Markdown image tag is all it takes to add a live badge to any README.",
   },
 ];
 
 const snippets = [
   {
-    title: 'XP Badge',
+    title: "XP Badge",
     snippet:
-      '![Code::Stats](https://codestats-badge.vercel.app/api/code-stats?user=YOUR_USERNAME)',
+      "![Code::Stats](https://codestats-badge.vercel.app/api/code-stats?user=YOUR_USERNAME)",
   },
   {
-    title: 'Activity Badge',
+    title: "Activity Badge",
     snippet:
-      '![Activity](https://codestats-badge.vercel.app/api/code-stats/activity?user=YOUR_USERNAME)',
+      "![Activity](https://codestats-badge.vercel.app/api/code-stats/activity?user=YOUR_USERNAME)",
   },
 ];
 
@@ -151,10 +151,10 @@ export default function Home() {
             size="md"
             className="mb-10"
           >
-            Replace{' '}
+            Replace{" "}
             <code className="font-mono text-sm text-blue-400">
               YOUR_USERNAME
-            </code>{' '}
+            </code>{" "}
             with your Code::Stats username
           </SectionHeader>
 

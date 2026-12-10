@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { GITHUB_REPO_URL } from '../../constants';
+import Image from "next/image";
+import { GITHUB_REPO_URL } from "../../constants";
 
 export default function Navbar() {
   return (

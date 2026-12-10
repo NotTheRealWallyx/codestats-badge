@@ -76,25 +76,23 @@ describe("getCodeStatsSVG", () => {
     expect(svg).not.toContain('stroke="#fff"');
   });
 
-  it.each(usernameUrlCases)(
-    "should URL-encode username %j in the upstream request",
-    async (username, expectedUrl) => {
-      fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
-      await getCodeStatsSVG(username);
-      expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
-    },
-  );
+  it.each(
+    usernameUrlCases,
+  )("should URL-encode username %j in the upstream request", async (username, expectedUrl) => {
+    fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
+    await getCodeStatsSVG(username);
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
+  });
 });
 
 describe("getDailyExperience", () => {
-  it.each(usernameUrlCases)(
-    "should URL-encode username %j in the upstream request",
-    async (username, expectedUrl) => {
-      fetchMock.mockResolvedValueOnce(mockResponse({ dates: {} }));
-      await getDailyExperience(username);
-      expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
-    },
-  );
+  it.each(
+    usernameUrlCases,
+  )("should URL-encode username %j in the upstream request", async (username, expectedUrl) => {
+    fetchMock.mockResolvedValueOnce(mockResponse({ dates: {} }));
+    await getDailyExperience(username);
+    expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
+  });
 
   it("should throw an error if username is missing", async () => {
     await expect(getDailyExperience("")).rejects.toThrow("Missing username");
