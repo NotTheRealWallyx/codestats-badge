@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface CodeChipProps {
   children: ReactNode;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
 }
 
-export default function CodeChip({ children, size = 'md' }: CodeChipProps) {
-  const textSize = size === 'sm' ? 'text-[0.6875rem]' : 'text-xs';
+export default function CodeChip({ children, size = "md" }: CodeChipProps) {
+  const textSize = size === "sm" ? "text-[0.6875rem]" : "text-xs";
 
   return (
     <code

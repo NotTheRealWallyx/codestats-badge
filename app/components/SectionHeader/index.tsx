@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 interface SectionHeaderProps {
   title: string;
   highlight: string;
   children: ReactNode;
-  size?: 'md' | 'lg';
+  size?: "md" | "lg";
   className?: string;
 }
 
@@ -12,13 +12,13 @@ export default function SectionHeader({
   title,
   highlight,
   children,
-  size = 'lg',
-  className = '',
+  size = "lg",
+  className = "",
 }: SectionHeaderProps) {
   const titleSize =
-    size === 'md'
-      ? 'text-[clamp(1.75rem,4vw,2.25rem)]'
-      : 'text-[clamp(1.75rem,4vw,2.5rem)]';
+    size === "md"
+      ? "text-[clamp(1.75rem,4vw,2.25rem)]"
+      : "text-[clamp(1.75rem,4vw,2.5rem)]";
 
   return (
     <div className={`text-center ${className}`}>

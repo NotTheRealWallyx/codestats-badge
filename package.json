@@ -11,6 +11,7 @@
     "lint": "biome lint .",
     "format": "biome check --write .",
     "ci": "biome ci",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
@@ -29,7 +30,6 @@
     "@vitest/coverage-v8": "^4.1.7",
     "tailwindcss": "^4",
     "typescript": "^6",
-    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.1.11"
   }
 }
