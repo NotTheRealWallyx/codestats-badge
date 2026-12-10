@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { generateSVG } from "../svg";
+import type { LanguageStat, SvgStyle, Theme } from "../types";
+
+const SNAPSHOT_DIR = "./__snapshots__/svg";
+const THEMES: Theme[] = ["dark", "light"];
+
+const username = "Wallyx";
+const totalXP = 1234567;
+const topLangs: LanguageStat[] = [
+  { name: "TypeScript", xp: 520000, level: 18 },
+  { name: "Python", xp: 310000, level: 13 },
+  { name: "JavaScript", xp: 180000, level: 10 },
+  { name: "Markdown", xp: 95000, level: 7 },
+  { name: "CSS", xp: 42000, level: 5 },
+  { name: "Shell", xp: 8700, level: 2 },
+];
+
+type XpBadgeVariant = {
+  name: string;
+  langs: LanguageStat[];
+  style: SvgStyle;
+};
+
+const xpBadgeVariants: XpBadgeVariant[] = [
+  { name: "default", langs: topLangs, style: {} },
+  {
+    name: "no-progress-bar",
+    langs: topLangs,
+    style: { showProgressBar: false },
+  },
+  { name: "lang-xp", langs: topLangs, style: { showLangXP: true } },
+  { name: "borderless", langs: topLangs, style: { borderless: true } },
+  { name: "limit-3", langs: topLangs.slice(0, 3), style: {} },
+];
+
+describe("generateSVG snapshots", () => {
+  const cases = THEMES.flatMap((theme) =>
+    xpBadgeVariants.map((variant) => ({ theme, ...variant })),
+  );
+
+  it.each(cases)("$theme / $name", async ({ theme, name, langs, style }) => {
+    const svg = generateSVG(username, totalXP, langs, { ...style, theme });
+    await expect(svg).toMatchFileSnapshot(
+      `${SNAPSHOT_DIR}/badge-${theme}-${name}.svg`,
+    );
+  });
+});
