@@ -1,7 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getCodeStatsSVG, getDailyExperience } from "../codeStatsService.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getCodeStatsSVG, getDailyExperience } from "../codeStatsService";
 
-const globalAny = global;
+const fetchMock = vi.fn<typeof fetch>();
+
+function mockResponse(data: unknown, ok = true): Response {
+  return { ok, json: async () => data } as Response;
+}
 
 const mockUserData = {
   total_xp: 123456,
@@ -21,21 +25,22 @@ const usernameUrlCases = [
   ["a b?x#y", "https://codestats.net/api/users/a%20b%3Fx%23y"],
 ];
 
-describe("getCodeStatsSVG", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    globalAny.fetch = vi.fn();
-  });
+beforeEach(() => {
+  fetchMock.mockReset();
+  vi.stubGlobal("fetch", fetchMock);
+});
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("getCodeStatsSVG", () => {
   it("should throw if username is missing", async () => {
-    await expect(getCodeStatsSVG()).rejects.toThrow();
+    await expect(getCodeStatsSVG("")).rejects.toThrow();
   });
 
   it("should return SVG for a valid user", async () => {
-    globalAny.fetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockUserData,
-    });
+    fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
     const svg = await getCodeStatsSVG("testuser");
     expect(svg).toContain("<svg");
     expect(svg).toContain("testuser");
@@ -43,35 +48,26 @@ describe("getCodeStatsSVG", () => {
   });
 
   it("should limit the number of languages in the SVG", async () => {
-    globalAny.fetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockUserData,
-    });
+    fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
     const svg = await getCodeStatsSVG("testuser", { limit: 2 });
     const langLines = svg.match(/class="lang-line"/g) || [];
     expect(langLines.length).toBe(2);
   });
 
   it("should throw on API error", async () => {
-    globalAny.fetch.mockResolvedValueOnce({ ok: false });
+    fetchMock.mockResolvedValueOnce(mockResponse(null, false));
     await expect(getCodeStatsSVG("testuser")).rejects.toThrow();
   });
 
   it("should omit the border when borderless is true", async () => {
-    globalAny.fetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockUserData,
-    });
+    fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
     const svg = await getCodeStatsSVG("testuser", { borderless: true });
     expect(svg).toContain('stroke="none"');
     expect(svg).not.toContain('stroke="#fff"');
   });
 
   it("should omit the border on compact badges when borderless is true", async () => {
-    globalAny.fetch.mockResolvedValueOnce({
-      ok: true,
-      json: async () => mockUserData,
-    });
+    fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
     const svg = await getCodeStatsSVG("testuser", {
       compact: true,
       borderless: true,
@@ -83,13 +79,10 @@ describe("getCodeStatsSVG", () => {
   it.each(usernameUrlCases)(
     "should URL-encode username %j in the upstream request",
     async (username, expectedUrl) => {
-      globalAny.fetch.mockResolvedValueOnce({
-        ok: true,
-        json: async () => mockUserData,
-      });
+      fetchMock.mockResolvedValueOnce(mockResponse(mockUserData));
       await getCodeStatsSVG(username);
-      expect(globalAny.fetch).toHaveBeenCalledWith(expectedUrl);
-    }
+      expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
+    },
   );
 });
 
@@ -97,31 +90,25 @@ describe("getDailyExperience", () => {
   it.each(usernameUrlCases)(
     "should URL-encode username %j in the upstream request",
     async (username, expectedUrl) => {
-      globalAny.fetch = vi.fn(() =>
-        Promise.resolve({ ok: true, json: () => Promise.resolve({ dates: {} }) })
-      );
+      fetchMock.mockResolvedValueOnce(mockResponse({ dates: {} }));
       await getDailyExperience(username);
-      expect(globalAny.fetch).toHaveBeenCalledWith(expectedUrl);
-    }
+      expect(fetchMock).toHaveBeenCalledWith(expectedUrl);
+    },
   );
 
   it("should throw an error if username is missing", async () => {
-    await expect(getDailyExperience()).rejects.toThrow("Missing username");
+    await expect(getDailyExperience("")).rejects.toThrow("Missing username");
   });
 
   it("should return sorted daily experience", async () => {
-    global.fetch = vi.fn(() =>
-      Promise.resolve({
-        ok: true,
-        json: () =>
-          Promise.resolve({
-            dates: {
-              "2026-02-01": 100,
-              "2026-02-03": 50,
-              "2026-02-02": 200,
-            },
-          }),
-      })
+    fetchMock.mockResolvedValueOnce(
+      mockResponse({
+        dates: {
+          "2026-02-01": 100,
+          "2026-02-03": 50,
+          "2026-02-02": 200,
+        },
+      }),
     );
 
     const result = await getDailyExperience("testuser");
@@ -133,7 +120,9 @@ describe("getDailyExperience", () => {
   });
 
   it("should throw an error if fetch fails", async () => {
-    global.fetch = vi.fn(() => Promise.resolve({ ok: false }));
-    await expect(getDailyExperience("testuser")).rejects.toThrow("Failed to fetch user data");
+    fetchMock.mockResolvedValueOnce(mockResponse(null, false));
+    await expect(getDailyExperience("testuser")).rejects.toThrow(
+      "Failed to fetch user data",
+    );
   });
 });

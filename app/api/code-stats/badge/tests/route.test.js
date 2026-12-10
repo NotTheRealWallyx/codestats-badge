@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("../../../../lib/codeStatsService.js", () => ({
+vi.mock("../../../../lib/codeStatsService", () => ({
   getCodeStatsSVG: vi.fn(),
   validateTheme: vi.fn((theme) => theme === "light" || theme === "dark"),
 }));
 
-import { getCodeStatsSVG } from "@/app/lib/codeStatsService.js";
+import { getCodeStatsSVG } from "@/app/lib/codeStatsService";
 import { GET } from "../route.js";
 
 function createRequest(url) {

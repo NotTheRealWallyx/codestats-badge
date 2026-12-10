@@ -22,6 +22,30 @@ export type SvgStyle = {
   borderless?: boolean;
 };
 
+export type CodeStatsLanguage = {
+  xps: number;
+  new_xps: number;
+};
+
+export type CodeStatsMachine = {
+  xps: number;
+  new_xps: number;
+};
+
+export type CodeStatsUserResponse = {
+  user: string;
+  total_xp: number;
+  new_xp: number;
+  machines: Record<string, CodeStatsMachine>;
+  languages: Record<string, CodeStatsLanguage>;
+  dates: Record<string, number>;
+};
+
+export type BadgeOptions = SvgStyle & {
+  limit?: string | number | null;
+  compact?: boolean;
+};
+
 export type Palette = {
   background: string;
   border: string;

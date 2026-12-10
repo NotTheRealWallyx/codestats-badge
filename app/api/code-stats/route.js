@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCodeStatsSVG } from "@/app/lib/codeStatsService.js";
+import { getCodeStatsSVG } from "@/app/lib/codeStatsService";
 import { validateRequest } from "@/app/lib/utils";
 
 export async function GET(request) {
