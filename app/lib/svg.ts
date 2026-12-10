@@ -19,7 +19,7 @@ export function xpForLevel(level: number): number {
 }
 
 export function formatNumber(num: number): string {
-  return num.toLocaleString();
+  return num.toLocaleString("en-US");
 }
 
 // Formats a Date as a "YYYY-MM-DD" key using its *local* calendar date,
