@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDailyExperience } from "@/app/lib/codeStatsService";
 import { generateActivitySVG } from "@/app/lib/svg";
-import { validateRequest } from "@/app/lib/utils.js";
+import { validateRequest } from "@/app/lib/utils";
 
 export async function GET(request) {
     const { searchParams } = new URL(request.url);

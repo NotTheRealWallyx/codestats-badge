@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateRequest, validateTheme } from "../utils.js";
+import { validateRequest, validateTheme } from "../utils";
 
 describe("validateTheme", () => {
   it('returns true for "light"', () => {
