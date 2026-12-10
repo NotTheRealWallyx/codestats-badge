@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { generateSVG } from "../svg";
-import type { LanguageStat, SvgStyle, Theme } from "../types";
+import {
+  formatDateKey,
+  generateActivitySVG,
+  generateCompactSVG,
+  generateSVG,
+} from "../svg";
+import type { DailyExperience, LanguageStat, SvgStyle, Theme } from "../types";
 
 const SNAPSHOT_DIR = "./__snapshots__/svg";
 const THEMES: Theme[] = ["dark", "light"];
@@ -45,4 +50,55 @@ describe("generateSVG snapshots", () => {
       `${SNAPSHOT_DIR}/badge-${theme}-${name}.svg`,
     );
   });
+});
+
+const borderCases = THEMES.flatMap((theme) => [
+  { theme, borderless: false, name: "default" },
+  { theme, borderless: true, name: "borderless" },
+]);
+
+describe("generateCompactSVG snapshots", () => {
+  it.each(borderCases)(
+    "$theme / $name",
+    async ({ theme, borderless, name }) => {
+      const svg = generateCompactSVG(username, totalXP, { theme, borderless });
+      await expect(svg).toMatchFileSnapshot(
+        `${SNAPSHOT_DIR}/compact-${theme}-${name}.svg`,
+      );
+    },
+  );
+});
+
+// Built from local calendar dates (like generateActivitySVG itself), so the
+// rendered grid is the same in every timezone.
+const today = new Date(2026, 0, 15);
+
+const buildDailyExperience = (): DailyExperience[] => {
+  const days: DailyExperience[] = [];
+  for (let offset = 0; offset < 380; offset++) {
+    if (offset % 4 === 0) continue;
+    const date = new Date(today);
+    date.setDate(date.getDate() - offset);
+    days.push({ date: formatDateKey(date), xp: ((offset * 37) % 500) + 1 });
+  }
+  return days;
+};
+
+const dailyExperience = buildDailyExperience();
+
+describe("generateActivitySVG snapshots", () => {
+  it.each(borderCases)(
+    "$theme / $name",
+    async ({ theme, borderless, name }) => {
+      const svg = generateActivitySVG(
+        dailyExperience,
+        theme,
+        today,
+        borderless,
+      );
+      await expect(svg).toMatchFileSnapshot(
+        `${SNAPSHOT_DIR}/activity-${theme}-${name}.svg`,
+      );
+    },
+  );
 });
