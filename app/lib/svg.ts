@@ -1,14 +1,24 @@
+import type {
+  DailyExperience,
+  LanguageStat,
+  Palette,
+  SvgStyle,
+  Theme,
+} from "./types";
+
+type Quartiles = [number, number, number];
+
 export const LEVEL_FACTOR = 0.025;
 
-export function calculateLevel(xp) {
+export function calculateLevel(xp: number): number {
   return Math.floor(LEVEL_FACTOR * Math.sqrt(xp));
 }
 
-export function xpForLevel(level) {
+export function xpForLevel(level: number): number {
   return (level / LEVEL_FACTOR) ** 2;
 }
 
-export function formatNumber(num) {
+export function formatNumber(num: number): string {
   return num.toLocaleString();
 }
 
@@ -16,7 +26,7 @@ export function formatNumber(num) {
 // matching the plain calendar-date strings the Code::Stats API returns.
 // Deliberately avoids toISOString(), which normalizes to UTC and can shift
 // the date by a day depending on the server's timezone/time of day.
-export function formatDateKey(date) {
+export function formatDateKey(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
@@ -25,7 +35,7 @@ export function formatDateKey(date) {
 
 const ACTIVITY_LEVEL_OPACITIES = [0.3, 0.55, 0.8, 1];
 
-export function activityLevel(xp, quartiles) {
+export function activityLevel(xp: number, quartiles: Quartiles): number {
   const [q1, q2, q3] = quartiles;
   if (xp <= q1) return 0;
   if (xp <= q2) return 1;
@@ -33,16 +43,16 @@ export function activityLevel(xp, quartiles) {
   return 3;
 }
 
-export function activityQuartiles(nonZeroXPValues) {
+export function activityQuartiles(nonZeroXPValues: number[]): Quartiles {
   const sorted = nonZeroXPValues.slice().sort((a, b) => a - b);
-  const quantile = (q) =>
+  const quantile = (q: number) =>
     sorted.length
       ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))]
       : 0;
   return [quantile(0.25), quantile(0.5), quantile(0.75)];
 }
 
-const THEMES = {
+const THEMES: Record<Theme, Palette> = {
   dark: {
     background: '#0d1117',
     border: '#fff',
@@ -67,7 +77,12 @@ const THEMES = {
   },
 };
 
-export function generateSVG(username, totalXP, topLangs, style = {}) {
+export function generateSVG(
+  username: string,
+  totalXP: number,
+  topLangs: LanguageStat[],
+  style: SvgStyle = {},
+): string {
   const {
     showProgressBar = true,
     theme = 'dark',
@@ -75,7 +90,7 @@ export function generateSVG(username, totalXP, topLangs, style = {}) {
     borderless = false,
   } = style;
 
-  const palette = THEMES[theme] || THEMES.dark;
+  const palette = THEMES[theme];
 
   const level = calculateLevel(totalXP);
   const currentLevelXP = xpForLevel(level);
@@ -131,9 +146,13 @@ export function generateSVG(username, totalXP, topLangs, style = {}) {
     </svg>`;
 }
 
-export function generateCompactSVG(username, totalXP, style = {}) {
+export function generateCompactSVG(
+  username: string,
+  totalXP: number,
+  style: Pick<SvgStyle, 'theme' | 'borderless'> = {},
+): string {
   const { theme = 'dark', borderless = false } = style;
-  const palette = THEMES[theme] || THEMES.dark;
+  const palette = THEMES[theme];
 
   const badgeHeight = 20;
   const usernameText = username || '';
@@ -152,12 +171,12 @@ export function generateCompactSVG(username, totalXP, style = {}) {
 }
 
 export function generateActivitySVG(
-  dailyExperience,
-  theme = 'light',
-  today = new Date(),
+  dailyExperience: DailyExperience[],
+  theme: Theme = 'light',
+  today: Date = new Date(),
   borderless = false,
-) {
-  const palette = THEMES[theme] || THEMES.dark;
+): string {
+  const palette = THEMES[theme];
   const oneYearAgo = new Date(today);
   oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
 
@@ -180,7 +199,7 @@ export function generateActivitySVG(
     filteredExperience.map((day) => [day.date, day.xp]),
   );
 
-  const days = [];
+  const days: Date[] = [];
   for (let d = new Date(startDate); d <= today; d.setDate(d.getDate() + 1)) {
     days.push(new Date(d));
   }

@@ -1,4 +1,4 @@
-import { calculateLevel, generateCompactSVG, generateSVG } from "./svg.js";
+import { calculateLevel, generateCompactSVG, generateSVG } from "./svg";
 
 function userApiUrl(username) {
   return `https://codestats.net/api/users/${encodeURIComponent(username)}`;

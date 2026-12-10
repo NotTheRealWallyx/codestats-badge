@@ -6,13 +6,14 @@ import {
   activityQuartiles,
   activityLevel,
   formatDateKey,
-} from '../svg.js';
+} from '../svg';
+import type { LanguageStat } from '../types';
 
 const username = 'testuser';
 const totalXP = 12345;
-const topLangs = [
-  { name: 'JavaScript', level: 5 },
-  { name: 'Python', level: 3 },
+const topLangs: LanguageStat[] = [
+  { name: 'JavaScript', xp: 10000, level: 5 },
+  { name: 'Python', xp: 3000, level: 3 },
 ];
 
 describe('generateSVG', () => {
@@ -172,7 +173,7 @@ describe('generateActivitySVG', () => {
       const startMonday = new Date('2026-02-02T12:00:00Z');
       const today = new Date('2026-02-24T12:00:00Z'); // Tuesday
 
-      const days = [];
+      const days: Date[] = [];
       for (
         let d = new Date(startMonday);
         d <= today;
@@ -194,7 +195,7 @@ describe('generateActivitySVG', () => {
       const xPositions = rects.map((r) =>
         Number((r.match(/x="([\d.]+)"/) || [null, null])[1]),
       );
-      const validXPositions = xPositions.filter((x) => !isNaN(x));
+      const validXPositions = xPositions.filter((x) => !Number.isNaN(x));
       const uniqueColumns = [...new Set(validXPositions)];
       const lastColX = Math.max(...uniqueColumns);
       const lastColCount = validXPositions.filter((x) => x === lastColX).length;
