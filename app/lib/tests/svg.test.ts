@@ -3,6 +3,7 @@ import {
   activityLevel,
   activityQuartiles,
   formatDateKey,
+  formatNumber,
   generateActivitySVG,
   generateCompactSVG,
   generateSVG,
@@ -15,6 +16,14 @@ const topLangs: LanguageStat[] = [
   { name: "JavaScript", xp: 10000, level: 5 },
   { name: "Python", xp: 3000, level: 3 },
 ];
+
+describe("formatNumber", () => {
+  it("formats with en-US separators regardless of the system locale", () => {
+    expect(formatNumber(12345)).toBe("12,345");
+    expect(formatNumber(1234567)).toBe("1,234,567");
+    expect(formatNumber(999)).toBe("999");
+  });
+});
 
 describe("generateSVG", () => {
   it("renders dark theme by default", () => {
