@@ -30,15 +30,25 @@ describe("validateRequest", () => {
       message: 'Invalid theme. Only "light" or "dark" are supported.',
     });
   });
-  it("returns valid for correct input", () => {
+  it("returns valid with the narrowed values for correct input", () => {
     expect(validateRequest({ username: "foo", theme: "dark" })).toEqual({
       valid: true,
+      username: "foo",
+      theme: "dark",
     });
     expect(validateRequest({ username: "foo", theme: "light" })).toEqual({
       valid: true,
+      username: "foo",
+      theme: "light",
     });
-    expect(validateRequest({ username: "foo", theme: undefined })).toEqual({
-      valid: true,
-    });
+  });
+  it("defaults theme to dark when missing or empty", () => {
+    for (const theme of [undefined, null, ""]) {
+      expect(validateRequest({ username: "foo", theme })).toEqual({
+        valid: true,
+        username: "foo",
+        theme: "dark",
+      });
+    }
   });
 });

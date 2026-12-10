@@ -2,14 +2,15 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("../../../lib/codeStatsService", () => ({
   getCodeStatsSVG: vi.fn(),
-  validateTheme: vi.fn((theme) => theme === "light" || theme === "dark"),
 }));
 
-import { getCodeStatsSVG } from "@/app/lib/codeStatsService";
-import { GET } from "../route.js";
+import { getCodeStatsSVG as getCodeStatsSVGImpl } from "@/app/lib/codeStatsService";
+import { GET } from "../route";
 
-function createRequest(url) {
-  return { url };
+const getCodeStatsSVG = vi.mocked(getCodeStatsSVGImpl);
+
+function createRequest(url: string): Request {
+  return new Request(url);
 }
 
 describe("GET handler", () => {

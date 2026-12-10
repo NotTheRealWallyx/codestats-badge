@@ -16,12 +16,13 @@ export function validateRequest({
   if (!username) {
     return { valid: false, status: 400, message: "Missing ?user=username" };
   }
-  if (theme && !validateTheme(theme)) {
+  const resolvedTheme = theme || "dark";
+  if (!validateTheme(resolvedTheme)) {
     return {
       valid: false,
       status: 400,
       message: 'Invalid theme. Only "light" or "dark" are supported.',
     };
   }
-  return { valid: true };
+  return { valid: true, username, theme: resolvedTheme };
 }

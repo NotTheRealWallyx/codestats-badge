@@ -2,29 +2,24 @@ import { NextResponse } from "next/server";
 import { getCodeStatsSVG } from "@/app/lib/codeStatsService";
 import { validateRequest } from "@/app/lib/utils";
 
-export async function GET(request) {
+export async function GET(request: Request): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
-  const username = searchParams.get("user");
-  const limit = searchParams.get("limit");
-  const showProgressBar = searchParams.get("showProgressBar");
-  const theme = searchParams.get("theme") || "dark";
-  const showLangXP = searchParams.get("showLangXP");
-  const compact = searchParams.get("compact");
-  const borderless = searchParams.get("borderless");
-
-  const validation = validateRequest({ username, theme });
+  const validation = validateRequest({
+    username: searchParams.get("user"),
+    theme: searchParams.get("theme"),
+  });
   if (!validation.valid) {
     return new NextResponse(validation.message, { status: validation.status });
   }
 
   try {
-    const svg = await getCodeStatsSVG(username, {
-      limit,
-      showProgressBar: showProgressBar !== "false",
-      theme,
-      showLangXP: showLangXP === "true",
-      compact: compact === "true",
-      borderless: borderless === "true",
+    const svg = await getCodeStatsSVG(validation.username, {
+      limit: searchParams.get("limit"),
+      showProgressBar: searchParams.get("showProgressBar") !== "false",
+      theme: validation.theme,
+      showLangXP: searchParams.get("showLangXP") === "true",
+      compact: searchParams.get("compact") === "true",
+      borderless: searchParams.get("borderless") === "true",
     });
     return new NextResponse(svg, {
       status: 200,

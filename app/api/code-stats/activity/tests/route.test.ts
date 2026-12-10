@@ -12,12 +12,14 @@ vi.mock("../../../../lib/svg", () => ({
     generateActivitySVG: vi.fn(() => "<svg>mocked</svg>"),
 }));
 
-import { getDailyExperience } from "@/app/lib/codeStatsService";
+import { getDailyExperience as getDailyExperienceImpl } from "@/app/lib/codeStatsService";
 import { generateActivitySVG } from "@/app/lib/svg";
-import { GET } from "../route.js";
+import { GET } from "../route";
 
-function createRequest(url) {
-    return { url };
+const getDailyExperience = vi.mocked(getDailyExperienceImpl);
+
+function createRequest(url: string): Request {
+    return new Request(url);
 }
 
 describe("GET /api/code-stats/activity", () => {
@@ -26,7 +28,7 @@ describe("GET /api/code-stats/activity", () => {
     });
 
     it("returns 400 if user is missing", async () => {
-        const req = { url: "http://localhost/api/code-stats/activity" };
+        const req = createRequest("http://localhost/api/code-stats/activity");
         const res = await GET(req);
         expect(res.status).toBe(400);
         const body = await res.text();
@@ -34,7 +36,7 @@ describe("GET /api/code-stats/activity", () => {
     });
 
     it("returns SVG if user is provided", async () => {
-        const req = { url: "http://localhost/api/code-stats/activity?user=testuser" };
+        const req = createRequest("http://localhost/api/code-stats/activity?user=testuser");
         const res = await GET(req);
 
         expect(getDailyExperience).toHaveBeenCalledWith("testuser");
@@ -56,7 +58,7 @@ describe("GET /api/code-stats/activity", () => {
     });
 
     it("returns SVG with light theme if theme is set to light", async () => {
-        const req = { url: "http://localhost/api/code-stats/activity?user=testuser&theme=light" };
+        const req = createRequest("http://localhost/api/code-stats/activity?user=testuser&theme=light");
         const res = await GET(req);
 
         expect(getDailyExperience).toHaveBeenCalledWith("testuser");
@@ -78,7 +80,7 @@ describe("GET /api/code-stats/activity", () => {
     });
 
     it("returns SVG with borderless=true if borderless is set to true", async () => {
-        const req = { url: "http://localhost/api/code-stats/activity?user=testuser&borderless=true" };
+        const req = createRequest("http://localhost/api/code-stats/activity?user=testuser&borderless=true");
         const res = await GET(req);
 
         expect(getDailyExperience).toHaveBeenCalledWith("testuser");
@@ -100,7 +102,7 @@ describe("GET /api/code-stats/activity", () => {
     });
 
     it("defaults borderless to false if not set", async () => {
-        const req = { url: "http://localhost/api/code-stats/activity?user=testuser" };
+        const req = createRequest("http://localhost/api/code-stats/activity?user=testuser");
         const res = await GET(req);
 
         expect(generateActivitySVG).toHaveBeenCalledWith(
