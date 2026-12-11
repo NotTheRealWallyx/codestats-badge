@@ -54,6 +54,16 @@ npm run test           # run the test suite
 npm run test:coverage  # run with coverage
 ```
 
+## Example badges
+
+The example SVGs in `public/badges/` (used by the website and the README) are generated from the real badge generators in `app/lib/svg.ts`, using the sample data in `app/lib/tests/fixtures.ts`. After changing a badge design, regenerate them and commit the result:
+
+```bash
+npm run badges:generate
+```
+
+The test suite checks these files against the generators, so CI fails if they are out of date.
+
 ## Before opening a PR
 
 CI (`.github/workflows/ci.yml`) runs `npm run ci` (Biome) and `npm run test:coverage`. Run both locally before pushing to avoid surprises:

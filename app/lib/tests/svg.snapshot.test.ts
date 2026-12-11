@@ -1,25 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { generateActivitySVG, generateCompactSVG, generateSVG } from "../svg";
+import type { LanguageStat, SvgStyle, Theme } from "../types";
 import {
-  formatDateKey,
-  generateActivitySVG,
-  generateCompactSVG,
-  generateSVG,
-} from "../svg";
-import type { DailyExperience, LanguageStat, SvgStyle, Theme } from "../types";
+  dailyExperience,
+  today,
+  topLangs,
+  totalXP,
+  username,
+} from "./fixtures";
 
 const SNAPSHOT_DIR = "./__snapshots__/svg";
 const THEMES: Theme[] = ["dark", "light"];
-
-const username = "Wallyx";
-const totalXP = 1234567;
-const topLangs: LanguageStat[] = [
-  { name: "TypeScript", xp: 520000, level: 18 },
-  { name: "Python", xp: 310000, level: 13 },
-  { name: "JavaScript", xp: 180000, level: 10 },
-  { name: "Markdown", xp: 95000, level: 7 },
-  { name: "CSS", xp: 42000, level: 5 },
-  { name: "Shell", xp: 8700, level: 2 },
-];
 
 type XpBadgeVariant = {
   name: string;
@@ -68,23 +59,6 @@ describe("generateCompactSVG snapshots", () => {
     },
   );
 });
-
-// Built from local calendar dates (like generateActivitySVG itself), so the
-// rendered grid is the same in every timezone.
-const today = new Date(2026, 0, 15);
-
-const buildDailyExperience = (): DailyExperience[] => {
-  const days: DailyExperience[] = [];
-  for (let offset = 0; offset < 380; offset++) {
-    if (offset % 4 === 0) continue;
-    const date = new Date(today);
-    date.setDate(date.getDate() - offset);
-    days.push({ date: formatDateKey(date), xp: ((offset * 37) % 500) + 1 });
-  }
-  return days;
-};
-
-const dailyExperience = buildDailyExperience();
 
 describe("generateActivitySVG snapshots", () => {
   it.each(borderCases)(

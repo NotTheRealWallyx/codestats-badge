@@ -6,8 +6,8 @@
       </style>
       <rect width="100%" height="100%" fill="#0d1117" stroke="#fff" stroke-width="1" rx="5"/>
       <text x="50%" y="25" font-size="16" fill="#58a6ff" text-anchor="middle" class="title">Code::Stats</text>
-      <text x="50%" y="45" font-size="14" fill="#c9d1d9" text-anchor="middle">Wallyx (Level 43 – 1,055 XP to next)</text>
-      <text x="10" y="65" font-size="14" fill="#8b949e">Total XP: 3,096,545</text>
+      <text x="50%" y="45" font-size="14" fill="#c9d1d9" text-anchor="middle">Wallyx (Level 27 – 19,833 XP to next)</text>
+      <text x="10" y="65" font-size="14" fill="#8b949e">Total XP: 1,234,567</text>
       
-      <text x="10" y="95" font-size="14" fill="#c9d1d9" class="lang-line">Terminal (Zsh): Level 29</text><text x="200" y="95" font-size="14" fill="#c9d1d9" class="lang-line">TypeScript: Level 28</text><text x="10" y="115" font-size="14" fill="#c9d1d9" class="lang-line">Python: Level 9</text><text x="200" y="115" font-size="14" fill="#c9d1d9" class="lang-line">Markdown: Level 6</text><text x="10" y="135" font-size="14" fill="#c9d1d9" class="lang-line">JavaScript: Level 5</text><text x="200" y="135" font-size="14" fill="#c9d1d9" class="lang-line">Shell Script: Level 5</text>
+      <text x="10" y="95" font-size="14" fill="#c9d1d9" class="lang-line">TypeScript: Level 18</text><text x="200" y="95" font-size="14" fill="#c9d1d9" class="lang-line">Python: Level 13</text><text x="10" y="115" font-size="14" fill="#c9d1d9" class="lang-line">JavaScript: Level 10</text><text x="200" y="115" font-size="14" fill="#c9d1d9" class="lang-line">Markdown: Level 7</text><text x="10" y="135" font-size="14" fill="#c9d1d9" class="lang-line">CSS: Level 5</text><text x="200" y="135" font-size="14" fill="#c9d1d9" class="lang-line">Shell: Level 2</text>
     </svg>
