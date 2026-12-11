@@ -4,7 +4,7 @@ This is a [Next.js](https://nextjs.org) app. The badge endpoints live under `app
 
 ## Requirements
 
-- Node.js 20 (matches the version used in CI)
+- Node.js 24 (matches the version used in CI)
 
 ## 1. Install dependencies
 
