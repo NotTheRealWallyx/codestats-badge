@@ -13,7 +13,8 @@
     "ci": "biome ci",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "badges:generate": "vitest run app/lib/tests/publicBadges.test.ts --update"
   },
   "dependencies": {
     "next": "^16.5.0",

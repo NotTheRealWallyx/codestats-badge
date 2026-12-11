@@ -6,9 +6,9 @@
       </style>
       <rect width="100%" height="100%" fill="#0d1117" stroke="#fff" stroke-width="1" rx="5"/>
       <text x="50%" y="25" font-size="16" fill="#58a6ff" text-anchor="middle" class="title">Code::Stats</text>
-      <text x="50%" y="45" font-size="14" fill="#c9d1d9" text-anchor="middle">Wallyx (Level 43 – 1,055 XP to next)</text>
-      <text x="10" y="65" font-size="14" fill="#8b949e">Total XP: 3,096,545</text>
+      <text x="50%" y="45" font-size="14" fill="#c9d1d9" text-anchor="middle">Wallyx (Level 27 – 19,833 XP to next)</text>
+      <text x="10" y="65" font-size="14" fill="#8b949e">Total XP: 1,234,567</text>
       <rect x="10" y="75" width="380" height="10" fill="#30363d" rx="5"/>
-             <rect x="10" y="75" width="377" height="10" fill="#58a6ff" rx="5"/>
-      <text x="10" y="115" font-size="14" fill="#c9d1d9" class="lang-line">Terminal (Zsh): 1,346,393 XP</text><text x="200" y="115" font-size="14" fill="#c9d1d9" class="lang-line">TypeScript: 1,261,004 XP</text><text x="10" y="135" font-size="14" fill="#c9d1d9" class="lang-line">Python: 155,874 XP</text><text x="200" y="135" font-size="14" fill="#c9d1d9" class="lang-line">Markdown: 64,472 XP</text><text x="10" y="155" font-size="14" fill="#c9d1d9" class="lang-line">JavaScript: 50,801 XP</text><text x="200" y="155" font-size="14" fill="#c9d1d9" class="lang-line">Shell Script: 44,167 XP</text>
+             <rect x="10" y="75" width="294" height="10" fill="#58a6ff" rx="5"/>
+      <text x="10" y="115" font-size="14" fill="#c9d1d9" class="lang-line">TypeScript: 520,000 XP</text><text x="200" y="115" font-size="14" fill="#c9d1d9" class="lang-line">Python: 310,000 XP</text><text x="10" y="135" font-size="14" fill="#c9d1d9" class="lang-line">JavaScript: 180,000 XP</text><text x="200" y="135" font-size="14" fill="#c9d1d9" class="lang-line">Markdown: 95,000 XP</text><text x="10" y="155" font-size="14" fill="#c9d1d9" class="lang-line">CSS: 42,000 XP</text><text x="200" y="155" font-size="14" fill="#c9d1d9" class="lang-line">Shell: 8,700 XP</text>
     </svg>
