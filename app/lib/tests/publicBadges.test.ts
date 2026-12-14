@@ -63,6 +63,14 @@ const publicBadges: PublicBadge[] = [
     file: "activity.svg",
     render: () => generateActivitySVG(dailyExperience, "dark", today, false),
   },
+  {
+    file: "activity-light.svg",
+    render: () => generateActivitySVG(dailyExperience, "light", today, false),
+  },
+  {
+    file: "activity-borderless.svg",
+    render: () => generateActivitySVG(dailyExperience, "dark", today, true),
+  },
 ];
 
 describe("public/badges examples are up to date", () => {
