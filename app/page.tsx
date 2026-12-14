@@ -1,6 +1,4 @@
-import Image from "next/image";
 import BadgePreview from "./components/BadgePreview";
-import CodeChip from "./components/CodeChip";
 import FeatureCard from "./components/FeatureCard";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
@@ -54,6 +52,30 @@ const xpBadges = [
   {
     src: "/badges/borderless-badge.svg",
     alt: "Borderless badge",
+    label: "Borderless Mode",
+    param: "?borderless=true",
+    desc: "Remove the badge outline for a cleaner, borderless look.",
+  },
+];
+
+const activityBadges = [
+  {
+    src: "/badges/activity.svg",
+    alt: "Default dark activity badge",
+    label: "Default (Dark)",
+    param: "?user=Wallyx",
+    desc: "Show your daily coding activity with the default dark theme.",
+  },
+  {
+    src: "/badges/activity-light.svg",
+    alt: "Light theme activity badge",
+    label: "Light Theme",
+    param: "?theme=light",
+    desc: "Switch to a light background for light-mode READMEs.",
+  },
+  {
+    src: "/badges/activity-borderless.svg",
+    alt: "Borderless activity badge",
     label: "Borderless Mode",
     param: "?borderless=true",
     desc: "Remove the badge outline for a cleaner, borderless look.",
@@ -124,21 +146,10 @@ export default function Home() {
         <SectionHeader title="Activity" highlight="Badge" className="mb-10">
           Visualize your daily coding contributions as activity squares
         </SectionHeader>
-        <div className="flex justify-center">
-          <div className="glass-card inline-flex w-full max-w-[640px] flex-col items-center gap-[1.125rem] p-8">
-            <Image
-              src="/badges/activity.svg"
-              alt="Activity badge"
-              width={540}
-              height={120}
-              unoptimized
-              className="block max-w-full"
-            />
-            <div className="flex items-center gap-2 text-[0.8125rem] text-zinc-500">
-              <span>Endpoint:</span>
-              <CodeChip>/api/code-stats/activity?user=Wallyx</CodeChip>
-            </div>
-          </div>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-[1.125rem]">
+          {activityBadges.map((badge) => (
+            <BadgePreview key={badge.param} {...badge} />
+          ))}
         </div>
       </section>
 
