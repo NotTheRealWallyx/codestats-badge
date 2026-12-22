@@ -10,8 +10,18 @@ function userApiUrl(username: string): string {
   return `https://codestats.net/api/users/${encodeURIComponent(username)}`;
 }
 
+export class UserNotFoundError extends Error {
+  constructor(username: string) {
+    super(`Code::Stats user "${username}" not found`);
+    this.name = "UserNotFoundError";
+  }
+}
+
 async function fetchUser(username: string): Promise<CodeStatsUserResponse> {
   const response = await fetch(userApiUrl(username));
+  if (response.status === 404) {
+    throw new UserNotFoundError(username);
+  }
   if (!response.ok) {
     throw new Error("Failed to fetch user data");
   }
