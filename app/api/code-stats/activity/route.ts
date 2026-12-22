@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDailyExperience } from "@/app/lib/codeStatsService";
+import { fetchErrorMessage, svgErrorResponse } from "@/app/lib/responses";
 import { generateActivitySVG } from "@/app/lib/svg";
 import { validateRequest } from "@/app/lib/utils";
 
@@ -12,7 +13,7 @@ export async function GET(request: Request): Promise<NextResponse> {
     theme: searchParams.get("theme"),
   });
   if (!validation.valid) {
-    return new NextResponse(validation.message, { status: validation.status });
+    return svgErrorResponse(validation);
   }
 
   try {
@@ -33,9 +34,10 @@ export async function GET(request: Request): Promise<NextResponse> {
         "Cache-Control": "s-maxage=3600",
       },
     });
-  } catch {
-    return new NextResponse("Error fetching user data from Code::Stats", {
-      status: 500,
+  } catch (error) {
+    return svgErrorResponse({
+      message: fetchErrorMessage(error),
+      theme: validation.theme,
     });
   }
 }

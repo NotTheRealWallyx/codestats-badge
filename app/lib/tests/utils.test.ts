@@ -16,18 +16,25 @@ describe("validateTheme", () => {
 });
 
 describe("validateRequest", () => {
-  it("returns invalid if username is missing", () => {
-    expect(validateRequest({ username: undefined, theme: "dark" })).toEqual({
+  it("returns invalid with the requested theme if username is missing", () => {
+    expect(validateRequest({ username: undefined, theme: "light" })).toEqual({
       valid: false,
-      status: 400,
-      message: "Missing ?user=username",
+      message: "Invalid parameter: user",
+      theme: "light",
     });
   });
-  it("returns invalid if theme is invalid", () => {
+  it("returns invalid with the dark theme if theme is invalid", () => {
     expect(validateRequest({ username: "foo", theme: "blue" })).toEqual({
       valid: false,
-      status: 400,
-      message: 'Invalid theme. Only "light" or "dark" are supported.',
+      message: "Invalid parameter: theme",
+      theme: "dark",
+    });
+  });
+  it("reports the invalid theme first when both params are invalid", () => {
+    expect(validateRequest({ username: undefined, theme: "blue" })).toEqual({
+      valid: false,
+      message: "Invalid parameter: theme",
+      theme: "dark",
     });
   });
   it("returns valid with the narrowed values for correct input", () => {

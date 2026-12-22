@@ -6,6 +6,7 @@ import {
   formatNumber,
   generateActivitySVG,
   generateCompactSVG,
+  generateErrorSVG,
   generateSVG,
 } from "../svg";
 import type { LanguageStat } from "../types";
@@ -96,6 +97,35 @@ describe("generateCompactSVG", () => {
     expect(svg).toContain('stroke="none"');
     expect(svg).toContain('stroke-width="0"');
     expect(svg).not.toContain('stroke="#fff"');
+  });
+});
+
+describe("generateErrorSVG", () => {
+  it("renders the message with the dark theme by default", () => {
+    const svg = generateErrorSVG("User not found");
+    expect(svg).toContain('fill="#0d1117"');
+    expect(svg).toContain('fill="#58a6ff"');
+    expect(svg).toContain("Code::Stats");
+    expect(svg).toContain("User not found");
+  });
+
+  it("renders the light theme", () => {
+    const svg = generateErrorSVG("User not found", "light");
+    expect(svg).toContain('fill="#fff"');
+    expect(svg).toContain('fill="#0969da"');
+  });
+
+  it("grows wider with longer messages", () => {
+    const width = (svg: string) => Number(svg.match(/width="(\d+)"/)?.[1]);
+    expect(width(generateErrorSVG("Code::Stats unavailable"))).toBeGreaterThan(
+      width(generateErrorSVG("User not found")),
+    );
+  });
+
+  it("escapes XML special characters in the message", () => {
+    const svg = generateErrorSVG('<script>"&"</script>');
+    expect(svg).not.toContain("<script>");
+    expect(svg).toContain("&lt;script&gt;&quot;&amp;&quot;&lt;/script&gt;");
   });
 });
 

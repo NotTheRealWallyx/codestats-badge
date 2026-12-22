@@ -1,10 +1,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getCodeStatsSVG, getDailyExperience } from "../codeStatsService";
+import {
+  getCodeStatsSVG,
+  getDailyExperience,
+  UserNotFoundError,
+} from "../codeStatsService";
 
 const fetchMock = vi.fn<typeof fetch>();
 
-function mockResponse(data: unknown, ok = true): Response {
-  return { ok, json: async () => data } as Response;
+function mockResponse(data: unknown, status = 200): Response {
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    json: async () => data,
+  } as Response;
 }
 
 const mockUserData = {
@@ -54,9 +62,23 @@ describe("getCodeStatsSVG", () => {
     expect(langLines.length).toBe(2);
   });
 
-  it("should throw on API error", async () => {
-    fetchMock.mockResolvedValueOnce(mockResponse(null, false));
-    await expect(getCodeStatsSVG("testuser")).rejects.toThrow();
+  it("should throw a generic error on API error", async () => {
+    fetchMock.mockResolvedValueOnce(mockResponse(null, 500));
+    const error = await getCodeStatsSVG("testuser").catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(UserNotFoundError);
+  });
+
+  it("should throw UserNotFoundError when Code::Stats returns 404", async () => {
+    fetchMock.mockResolvedValueOnce(mockResponse(null, 404));
+    await expect(getCodeStatsSVG("ghost")).rejects.toBeInstanceOf(
+      UserNotFoundError,
+    );
+  });
+
+  it("should propagate network errors", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("fetch failed"));
+    await expect(getCodeStatsSVG("testuser")).rejects.toThrow("fetch failed");
   });
 
   it("should omit the border when borderless is true", async () => {
@@ -120,9 +142,16 @@ describe("getDailyExperience", () => {
   });
 
   it("should throw an error if fetch fails", async () => {
-    fetchMock.mockResolvedValueOnce(mockResponse(null, false));
+    fetchMock.mockResolvedValueOnce(mockResponse(null, 500));
     await expect(getDailyExperience("testuser")).rejects.toThrow(
       "Failed to fetch user data",
+    );
+  });
+
+  it("should throw UserNotFoundError when Code::Stats returns 404", async () => {
+    fetchMock.mockResolvedValueOnce(mockResponse(null, 404));
+    await expect(getDailyExperience("ghost")).rejects.toBeInstanceOf(
+      UserNotFoundError,
     );
   });
 });

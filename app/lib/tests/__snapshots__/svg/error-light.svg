@@ -1,0 +1,7 @@
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="207" height="20" role="img" aria-label="Code::Stats: User not found">
+      <rect width="100%" height="100%" fill="#fff" stroke="#0d1117" stroke-width="1" rx="3"/>
+      <text x="8" y="14" fill="#0969da" font-family="Verdana, Geneva, sans-serif" font-size="12" font-weight="bold">Code::Stats</text>
+      <text x="93" y="14" fill="#24292f" font-family="Verdana, Geneva, sans-serif" font-size="12">User not found</text>
+    </svg>
+  
