@@ -13,15 +13,19 @@ export function validateRequest({
   username,
   theme,
 }: ValidateRequestParams): ValidationResult {
-  if (!username) {
-    return { valid: false, status: 400, message: "Missing ?user=username" };
-  }
   const resolvedTheme = theme || "dark";
   if (!validateTheme(resolvedTheme)) {
     return {
       valid: false,
-      status: 400,
-      message: 'Invalid theme. Only "light" or "dark" are supported.',
+      message: "Invalid parameter: theme",
+      theme: "dark",
+    };
+  }
+  if (!username) {
+    return {
+      valid: false,
+      message: "Invalid parameter: user",
+      theme: resolvedTheme,
     };
   }
   return { valid: true, username, theme: resolvedTheme };

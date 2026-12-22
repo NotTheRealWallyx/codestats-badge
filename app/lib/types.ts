@@ -2,7 +2,7 @@ export type Theme = "light" | "dark";
 
 export type ValidationResult =
   | { valid: true; username: string; theme: Theme }
-  | { valid: false; status: number; message: string };
+  | { valid: false; message: string; theme: Theme };
 
 export type LanguageStat = {
   name: string;
