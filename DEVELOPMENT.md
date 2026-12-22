@@ -2,6 +2,8 @@
 
 This is a [Next.js](https://nextjs.org) app. The badge endpoints live under `app/api/`, the website (examples/homepage) lives in `app/components/` and `app/page.tsx`, and shared logic lives in `app/lib/`.
 
+`app/api/code-stats/badge/route.ts` only re-exports the handler from `app/api/code-stats/route.ts`, so that older badge URLs keep working. Make changes to the XP badge in the main route.
+
 ## Requirements
 
 - Node.js 24 (matches the version used in CI)
