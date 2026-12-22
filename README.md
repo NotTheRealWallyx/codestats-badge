@@ -111,6 +111,19 @@ You can control the appearance of your badges using query parameters.
 
 All of these options can be mixed and matched, and previewed live on the [examples site](https://codestats-badge.vercel.app/).
 
+## ⚠️ Errors
+
+If something goes wrong, both badges render a small error badge instead of a broken image, so you can see what to fix right in your README:
+
+| Message                     | Cause                                                       |
+| --------------------------- | ----------------------------------------------------------- |
+| `Invalid parameter: user`   | The `user` parameter is missing.                            |
+| `Invalid parameter: theme`  | `theme` is set to something other than `light` or `dark`.   |
+| `User not found`            | Code::Stats has no user with that username.                 |
+| `Code::Stats unavailable`   | The Code::Stats API could not be reached or returned an error. |
+
+Error badges use the requested theme when it is valid (dark otherwise). They are served with status `200`, because GitHub won't display images from error responses, and they are cached for only 60 seconds so the real badge comes back quickly once the problem is fixed. The message is also sent in the `X-Error` response header.
+
 ## 📄 License
 
 This project is licensed under the GNU GPL v3. See [LICENSE](LICENSE) for details.
