@@ -170,6 +170,34 @@ export function generateCompactSVG(
   `;
 }
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+export function generateErrorSVG(
+  message: string,
+  theme: Theme = "dark",
+): string {
+  const palette = THEMES[theme];
+  const title = "Code::Stats";
+  const titleWidth = title.length * 7 + 16;
+  const messageWidth = message.length * 7 + 16;
+  const width = titleWidth + messageWidth;
+
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="20" role="img" aria-label="${escapeXml(`${title}: ${message}`)}">
+      <rect width="100%" height="100%" fill="${palette.background}" stroke="${palette.border}" stroke-width="1" rx="3"/>
+      <text x="8" y="14" fill="${palette.title}" font-family="Verdana, Geneva, sans-serif" font-size="12" font-weight="bold">${title}</text>
+      <text x="${titleWidth}" y="14" fill="${palette.text}" font-family="Verdana, Geneva, sans-serif" font-size="12">${escapeXml(message)}</text>
+    </svg>
+  `;
+}
+
 export function generateActivitySVG(
   dailyExperience: DailyExperience[],
   theme: Theme = "light",

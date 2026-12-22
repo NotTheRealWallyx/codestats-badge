@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { generateActivitySVG, generateCompactSVG, generateSVG } from "../svg";
+import {
+  generateActivitySVG,
+  generateCompactSVG,
+  generateErrorSVG,
+  generateSVG,
+} from "../svg";
 import type { LanguageStat, SvgStyle, Theme } from "../types";
 import {
   dailyExperience,
@@ -75,4 +80,11 @@ describe("generateActivitySVG snapshots", () => {
       );
     },
   );
+});
+
+describe("generateErrorSVG snapshots", () => {
+  it.each(THEMES)("%s", async (theme) => {
+    const svg = generateErrorSVG("User not found", theme);
+    await expect(svg).toMatchFileSnapshot(`${SNAPSHOT_DIR}/error-${theme}.svg`);
+  });
 });
