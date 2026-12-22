@@ -43,6 +43,8 @@ For the activity badge:
 ![Code::Stats Activity](https://codestats-badge.vercel.app/api/code-stats/activity?user=yourusername)
 ```
 
+> `/api/code-stats/badge` is a legacy alias of `/api/code-stats`. It still works and accepts the same parameters, but new badges should use `/api/code-stats`.
+
 ## 🎨 Customization
 
 You can control the appearance of your badges using query parameters.
